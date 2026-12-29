@@ -67,7 +67,6 @@ function checkPasswordsMatch(input1, input2) {
     showError(input2, "Password do not match");
     return false;
   } else {
-    showSuccess(input1);
     showSuccess(input2);
     return true;
   }
@@ -88,7 +87,8 @@ function checkRequired(inputArr) {
 }
 
 function formatFieldName(input) {
-  return input.id.charAt(0).toUpperCase() + input.id.slice(1);
+  const name = input.id.replace(/-/g, " ");
+  return name.charAt(0).toUpperCase() + name.slice(1);
 }
 
 function showError(input, message) {
