@@ -4,6 +4,42 @@ const email = document.getElementById("e-mail");
 const password = document.getElementById("password");
 const confirmPassword = document.getElementById("confirm-password");
 
+userName.addEventListener("input", function () {
+  if (userName.value.trim() === "") {
+    showError(userName, `${formatFieldName(userName)} is required`);
+  } else {
+    checkLength(userName, 3, 15);
+  }
+});
+
+email.addEventListener("input", function () {
+  if (email.value.trim() === "") {
+    showError(email, `${formatFieldName(email)} is required`);
+  } else {
+    checkEmail(email);
+  }
+});
+
+password.addEventListener("input", function () {
+  if (password.value === "") {
+    showError(password, `${formatFieldName(password)} is required`);
+  } else {
+    checkLength(password, 6, 25);
+  }
+
+  if (confirmPassword.value !== "") {
+    checkPasswordsMatch(password, confirmPassword);
+  }
+});
+
+confirmPassword.addEventListener("input", function () {
+  if (confirmPassword.value === "") {
+    showError(confirmPassword, `${formatFieldName(confirmPassword)} is required`);
+  } else {
+    checkPasswordsMatch(password, confirmPassword);
+  }
+});
+
 form.addEventListener("submit", function (e) {
   e.preventDefault();
   const isRequiredValid = checkRequired([
@@ -100,4 +136,5 @@ function showError(input, message) {
 function showSuccess(input) {
   const formGroup = input.parentElement;
   formGroup.className = "form-group success";
+  formGroup.querySelector("small").innerText = "";
 }
